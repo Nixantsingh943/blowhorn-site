@@ -15,7 +15,7 @@ Open **Activity** in the rail and switch to its **Routines** view. It opens on a
 day in the month opens that day, and the day view becomes the one it
 remembers.
 
-To add one, press the round **+** button in the lower right (or ⌘N) and under When to
+To add one, press the round **+** button in the lower right (or ⌘N, Ctrl+N on Windows) and under When to
 march choose **Repeat it?** and a standing order, or click a free time in the day or
 week calendar to start one at that time. A standing order opens the routine editor on
 the profiles you picked, and runs on one platform, so pick only one under Dispatch to.
@@ -53,7 +53,9 @@ fresh set of retries.
 If you have no routines yet, the screen offers "add sample routines…" instead. It shows
 each starter routine with its character, what it does and when it runs. Tick the ones
 you want, then add them. A starter routine can be ticked only once the platform it needs
-is connected to its profile; until then it says which connection to make. Starter
+is connected to its profile; until then it says which connection to make. When
+Blowhorn can't read your connections, it says so instead and nothing can be ticked
+until a later read sees them. Starter
 routines are added to what you have, and they never replace or edit routines you
 already set up.
 
@@ -138,9 +140,11 @@ blowhorn schedule save --activity 4 --payload '{"Run At": "2026-10-20 09:00:00"}
 ## What a job can run
 
 A job runs one Blowhorn command with its own profiles, platforms and
-parameters. `post`, `comment`, `follow`, `accept`, `withdraw`, `analytics`
-and `report` are schedulable. `find` is not:
-it prints search results and changes nothing.
+parameters. `post`, `comment`, `follow`, `accept`, `withdraw`, `analytics`,
+`report` and `watch` are schedulable. `find` is not:
+it prints search results and changes nothing. A scheduled `watch` keeps what
+each run finds and lists only what is new: see
+[Watch keywords](/docs/how-to/grow/watch-keywords/).
 
 `Recurrence` takes `once`, `hourly`, `daily`, `weekly`, `monthly`, or
 `every:<minutes>` for a minute count. A job whose profile is `all` runs for
@@ -150,6 +154,12 @@ excluded one for that job only.
 Each job runs the same command you would type for that activity (`blowhorn report
 --profile all --platform all ...`), and its log, under `<log-dir>/scheduler/` as
 `schedule-activity<N>-<date>-<time>.log`, reads like that command's own output.
+A `follow` job on every platform is the one exception: that line cannot be typed by hand, so the job runs Bluesky,
+GitHub and X in turn, each for the profiles that have an account there, and fails with the reason in its log (and as
+`Last Error`) when none of its profiles has one.
+`schedule get <N>` names the last run's log as `Last Log Path` on the computer
+that ran it, for about two weeks after the run. It is blank anywhere else, and
+once that log has been deleted. An older log is still in that folder.
 Each pass also records its heartbeat so `blowhorn schedule status` can report
 it, and appends one line per pass to the run ledger. When the pass cannot reach your account it claims nothing,
 exits 3, and says so in one line.
