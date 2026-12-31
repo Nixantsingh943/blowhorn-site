@@ -53,7 +53,11 @@
     setOpen(li, true);
     if (swap) header.classList.add('is-mm-swap');
   }
+  // A group holding keyboard focus is not given up to a pointer passing over
+  // a sibling: the switch would hide the focused link. A click on the
+  // sibling's trigger is an explicit choice and still switches.
   function hoverOpen(li) {
+    if (groups.some(function (g) { return g !== li && isOpen(g) && keyboardFocusIn(g); })) return;
     switchTo(li);
     hovered = li;
   }
